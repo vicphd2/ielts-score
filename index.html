@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>考试详情 - BC雅思</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; min-height: 100%; background: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; -webkit-font-smoothing: antialiased; }
+  body { display: flex; justify-content: center; }
+  .app { position: relative; width: 100%; max-width: 430px; min-height: 100vh; background: #f3f4f6; overflow-x: hidden; padding-bottom: 92px; }
+  .top-bg { position: absolute; top: 0; left: 0; right: 0; height: 196px; background: linear-gradient(90deg, #e60028 0%, #e60028 67.5%, #4b0bb6 67.5%, #4b0bb6 100%); z-index: 0; }
+  .nav-bar { position: relative; z-index: 2; height: 52px; padding: 0 14px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .nav-back { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; display: flex; align-items: center; cursor: pointer; }
+  .nav-back svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2; fill: none; }
+  .nav-title { font-size: 17px; font-weight: 500; }
+  .capsule { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 86px; height: 30px; border-radius: 15px; background: rgba(0,0,0,0.18); border: 0.5px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: space-around; color: #fff; }
+  .capsule .dots { display: flex; gap: 3px; align-items: center; }
+  .capsule .dots i { width: 4px; height: 4px; border-radius: 50%; background: #fff; display: block; }
+  .capsule .divider { width: 0.5px; height: 16px; background: rgba(255,255,255,0.35); }
+  .capsule .circle-icon { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #fff; position: relative; }
+  .capsule .circle-icon::after { content: ""; position: absolute; inset: 3.5px; border-radius: 50%; background: #fff; }
+  .content { position: relative; z-index: 2; padding: 16px 14px 0; }
+  .card { background: #fff; border-radius: 12px; padding: 18px 16px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); }
+  .card + .card { margin-top: 12px; }
+  .brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .bc-box { display: flex; align-items: center; gap: 6px; }
+  .bc-dots { width: 26px; height: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .bc-dots span { width: 11px; height: 11px; border-radius: 50%; background: #2d0a62; }
+  .bc-text { font-size: 10.5px; font-weight: 800; line-height: 1.02; color: #2d0a62; letter-spacing: -0.2px; }
+  .ielts-logo { font-size: 25px; font-weight: 800; color: #d71920; letter-spacing: -1.2px; line-height: 1; position: relative; font-family: Arial, Helvetica, sans-serif; }
+  .ielts-logo sup { font-size: 7px; font-weight: 700; position: relative; top: -10px; margin-left: 1px; }
+  .org-cn { font-size: 10.5px; color: #222; margin-top: -10px; margin-bottom: 16px; padding-left: 34px; }
+  .exam-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .exam-title { font-size: 20px; font-weight: 600; color: #111; line-height: 1.2; }
+  .status-tag { display: inline-block; background: #eceef0; color: #666; font-size: 11.5px; padding: 3px 6px; border-radius: 4px; line-height: 1.1; }
+  .published-note { font-size: 12.5px; color: #888; margin-bottom: 14px; }
+  .score-panel { background: #f8f8fa; border-radius: 4px; padding: 22px 10px 10px; }
+  .overall-block { text-align: center; padding-bottom: 20px; }
+  .overall-num { font-size: 34px; font-weight: 700; color: #5c13b8; line-height: 1.1; }
+  .overall-label { margin-top: 4px; font-size: 13px; color: #5c13b8; font-weight: 500; }
+  .score-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.06fr; gap: 4px; }
+  .score-cell { background: #f9f9fb; border-radius: 2px; text-align: center; padding: 11px 2px 13px; }
+  .score-cell .subject { font-size: 13.5px; color: #333; margin-bottom: 14px; }
+  .score-cell .val { font-size: 15px; color: #666; }
+  .score-cell.total { background: #eee7fc; }
+  .score-cell.total .subject, .score-cell.total .val { color: #5c13b8; font-weight: 500; }
+  .section-title { font-size: 16px; font-weight: 600; color: #111; margin-bottom: 18px; }
+  .info-list { display: flex; flex-direction: column; gap: 17px; }
+  .info-row { display: grid; grid-template-columns: 104px 1fr; align-items: baseline; }
+  .info-label { font-size: 14.5px; color: #888; }
+  .info-value { font-size: 15px; color: #222; }
+  .bottom-bar { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 430px; background: #fff; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); z-index: 10; }
+  .btn-back { width: 100%; height: 46px; border: 1px solid #8f8f8f; border-radius: 8px; background: #fff; color: #666; font-size: 17px; cursor: pointer; }
+  .query-view .card { padding-top: 22px; }
+  .query-title { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .query-desc { font-size: 12.5px; color: #888; margin-bottom: 20px; }
+  .field { margin-bottom: 16px; }
+  .field label { display: block; font-size: 14px; color: #555; margin-bottom: 7px; }
+  .field input { width: 100%; height: 44px; border: 1px solid #d8d8dc; border-radius: 6px; padding: 0 12px; font-size: 15px; color: #222; background: #fff; outline: none; }
+  .field input:focus { border-color: #5c13b8; }
+  .btn-query { width: 100%; height: 46px; margin-top: 8px; border: none; border-radius: 8px; background: linear-gradient(90deg, #e60028 60%, #5c13b8 100%); color: #fff; font-size: 16px; font-weight: 500; cursor: pointer; }
+  .error-tip { color: #d71920; font-size: 13px; margin-top: 10px; display: none; }
+  .error-tip.show { display: block; }
+  .detail-view { display: none; }
+  .detail-view.show { display: block; }
+  .query-view.hide { display: none; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top-bg"></div>
+  <div class="nav-bar">
+    <div class="nav-back" onclick="goBack()">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+    </div>
+    <div class="nav-title" id="navTitle">成绩查询</div>
+    <div class="capsule">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="divider"></div>
+      <div class="circle-icon"></div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="query-view" id="queryView">
+      <div class="card">
+        <div class="brand-row">
+          <div class="bc-box">
+            <div class="bc-dots"><span></span><span></span><span></span><span></span></div>
+            <div class="bc-text">BRITISH<br>COUNCIL</div>
+          </div>
+          <div class="ielts-logo">IELTS<sup>TM</sup></div>
+        </div>
+        <div class="org-cn">英国文化教育协会 BC雅思</div>
+        <div class="query-title">成绩查询</div>
+        <div class="query-desc">请输入 NEEA ID 与姓名查询考试成绩</div>
+        <form id="queryForm" autocomplete="off">
+          <div class="field">
+            <label>NEEA ID</label>
+            <input id="inputId" type="text" placeholder="请输入 NEEA ID" />
+          </div>
+          <div class="field">
+            <label>姓 名</label>
+            <input id="inputName" type="text" placeholder="请输入姓名" />
+          </div>
+          <button type="submit" class="btn-query">查询成绩</button>
+        </form>
+        <div class="error-tip" id="errorTip"></div>
+      </div>
+    </div>
+
+    <div class="detail-view" id="detailView">
+      <div class="card">
+        <div class="brand-row">
+          <div class="bc-box">
+            <div class="bc-dots"><span></span><span></span><span></span><span></span></div>
+            <div class="bc-text">BRITISH<br>COUNCIL</div>
+          </div>
+          <div class="ielts-logo">IELTS<sup>TM</sup></div>
+        </div>
+        <div class="org-cn">英国文化教育协会 BC雅思</div>
+        <div class="exam-title-row">
+          <div class="exam-title" id="dExamTitle">全科考试</div>
+          <span class="status-tag" id="dStatus">成绩已公布</span>
+        </div>
+        <div class="published-note">您的考试成绩已公布。</div>
+        <div class="score-panel">
+          <div class="overall-block">
+            <div class="overall-num" id="dOverall">7.0</div>
+            <div class="overall-label">全科分数</div>
+          </div>
+          <div class="score-grid">
+            <div class="score-cell"><div class="subject">听力</div><div class="val" id="dListening">6.5</div></div>
+            <div class="score-cell"><div class="subject">阅读</div><div class="val" id="dReading">7.0</div></div>
+            <div class="score-cell"><div class="subject">写作</div><div class="val" id="dWriting">7.0</div></div>
+            <div class="score-cell"><div class="subject">口语</div><div class="val" id="dSpeaking">6.5</div></div>
+            <div class="score-cell total"><div class="subject">总分数</div><div class="val" id="dTotal">7.0</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-title">全科基础信息</div>
+        <div class="info-list">
+          <div class="info-row"><div class="info-label">NEEA ID</div><div class="info-value" id="dNeeaId">55393689</div></div>
+          <div class="info-row"><div class="info-label">姓 名</div><div class="info-value" id="dName">张力 ZHANGLI</div></div>
+          <div class="info-row"><div class="info-label">注册号</div><div class="info-value" id="dRegNo">23086283</div></div>
+          <div class="info-row"><div class="info-label">雅思考号</div><div class="info-value" id="dCandidateNo">012436</div></div>
+          <div class="info-row"><div class="info-label">考试名称</div><div class="info-value" id="dExamName">雅思考试 - 全科</div></div>
+          <div class="info-row"><div class="info-label">考试类型</div><div class="info-value" id="dExamType">学术类</div></div>
+          <div class="info-row"><div class="info-label">考试方式</div><div class="info-value" id="dExamMode">机考</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <button class="btn-back" onclick="goBack()">返回</button>
+  </div>
+</div>
+
+<script>
+  const RECORDS = [
+    {
+      neeaId: "55393689",
+      name: "张力",
+      nameEn: "ZHANGLI",
+      regNo: "23086283",
+      candidateNo: "012436",
+      examTitle: "全科考试",
+      examName: "雅思考试 - 全科",
+      examType: "学术类",
+      examMode: "机考",
+      status: "成绩已公布",
+      listening: 6.5,
+      reading: 7.0,
+      writing: 7.0,
+      speaking: 6.5
+    }
+  ];
+
+  const queryView = document.getElementById('queryView');
+  const detailView = document.getElementById('detailView');
+  const navTitle = document.getElementById('navTitle');
+  const errorTip = document.getElementById('errorTip');
+
+  function calcOverall(r) {
+    const avg = (r.listening + r.reading + r.writing + r.speaking) / 4;
+    return (Math.round(avg * 2) / 2).toFixed(1);
+  }
+
+  function fillDetail(r) {
+    const overall = calcOverall(r);
+    document.getElementById('dExamTitle').textContent = r.examTitle;
+    document.getElementById('dStatus').textContent = r.status;
+    document.getElementById('dOverall').textContent = overall;
+    document.getElementById('dListening').textContent = r.listening.toFixed(1);
+    document.getElementById('dReading').textContent = r.reading.toFixed(1);
+    document.getElementById('dWriting').textContent = r.writing.toFixed(1);
+    document.getElementById('dSpeaking').textContent = r.speaking.toFixed(1);
+    document.getElementById('dTotal').textContent = overall;
+    document.getElementById('dNeeaId').textContent = r.neeaId;
+    document.getElementById('dName').textContent = r.name + ' ' + r.nameEn;
+    document.getElementById('dRegNo').textContent = r.regNo;
+    document.getElementById('dCandidateNo').textContent = r.candidateNo;
+    document.getElementById('dExamName').textContent = r.examName;
+    document.getElementById('dExamType').textContent = r.examType;
+    document.getElementById('dExamMode').textContent = r.examMode;
+  }
+
+  function showDetail() {
+    queryView.classList.add('hide');
+    detailView.classList.add('show');
+    navTitle.textContent = '考试详情';
+  }
+
+  function showQuery() {
+    detailView.classList.remove('show');
+    queryView.classList.remove('hide');
+    navTitle.textContent = '成绩查询';
+  }
+
+  function goBack() {
+    if (detailView.classList.contains('show')) showQuery();
+  }
+
+  document.getElementById('queryForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorTip.classList.remove('show');
+    const id = document.getElementById('inputId').value.trim();
+    const name = document.getElementById('inputName').value.trim();
+    const rec = RECORDS.find(r => r.neeaId === id && r.name === name);
+    if (!rec) {
+      errorTip.textContent = '未查询到匹配成绩，请核对 NEEA ID 与姓名';
+      errorTip.classList.add('show');
+      return;
+    }
+    fillDetail(rec);
+    showDetail();
+  });
+
+  // 默认打开显示查询页
+  showQuery();
+</script>
+</body>
+</html>
